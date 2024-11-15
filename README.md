@@ -10,7 +10,7 @@ Tuberculosis (TB) is a major global health challenge, and is compounded by co-mo
 
 ## Methodology
 ### Contextualized Modeling
-The core of this project is the contextualized machine learning model, which includes:
+The core of this project is the contextualized machine learning model (see more here: https://contextualized.ml/), which includes:
 
 - **Context Encoder**: A Contextualized Neural Network that processes patient-specific data to generate context-specific model parameters.
 - **Logistic Regression**: Used for predicting survival/mortality outcomes based on treatments and patient contexts.
