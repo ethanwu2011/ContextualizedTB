@@ -26,15 +26,7 @@ The core of this project is the contextualized machine learning model, which inc
 - **Responsible Use**: The findings and tools provided by this project should be used to enhance patient care and advance scientific understanding, adhering to ethical guidelines.
 
 ## Citation
-If you use this code or work in your research, please cite:
-
-```bibtex
-@article{wu2024patient,
-  title={Patient-Specific Models of Treatment Effects Explain Heterogeneity in Tuberculosis},
-  author={Wu, Ethan and Ellington, Caleb and Lengerich, Ben and Xing, Eric P.},
-  journal={ML4H 2024 - Findings Track Collection Machine Learning for Health (ML4H)},
-  year={2024}
-}
+If you use this code or work in your research, please cite the Contextualized TB Ml4H article
 
 ## Contact
 - Ethan Wu: etw46@pitt.edu
