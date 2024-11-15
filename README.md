@@ -2,96 +2,39 @@
 
 This project focuses on employing a contextualized machine learning framework to model and predict tuberculosis (TB) treatment outcomes by incorporating diverse patient-specific factors, including co-morbidities, demographic information, and clinical variables. The approach is designed to improve the accuracy and personalization of TB treatment strategies, particularly for patients with complex co-morbidities like HIV, diabetes, and anemia.
 
-Table of Contents
-Introduction
-Project Structure
-Data
-Methodology
-Results
-Requirements
-Setup and Installation
-Usage
-References
-Acknowledgments
-Introduction
-Tuberculosis remains a significant global health issue, particularly when compounded by co-morbidities that complicate treatment and affect patient outcomes. This project leverages a contextualized learning framework, which includes a context encoder that models patient-specific contexts, to improve treatment efficacy predictions. The model is trained on the TB Portals dataset, incorporating data from over 3,000 patients, to capture the heterogeneous effects of these contexts on treatment success.
+## Abstract
+Tuberculosis (TB) is a major global health challenge, and is compounded by co-morbidities such as HIV, diabetes, and anemia, which complicate treatment outcomes and contribute to heterogeneous patient responses. Traditional models of TB often overlook this heterogeneity by focusing on broad, pre-defined patient groups, thereby missing the nuanced effects of individual patient contexts. We propose moving beyond coarse subgroup analyses by using contextualized modeling, a multi-task learning approach that encodes patient context into personalized models of treatment effects, revealing patient-specific treatment benefits. Applied to the TB Portals dataset with multi-modal measurements for over 3,000 TB patients, our model reveals structured interactions between co-morbidities, treatments, and patient outcomes, identifying anemia, age of onset, and HIV as influential for treatment efficacy. By enhancing predictive accuracy in heterogeneous populations and providing patient-specific insights, contextualized models promise to enable new approaches to personalized treatment and precision medicine.
 
-Project Structure
-The project is organized as follows:
+## Data
+**Note**: The code is designed to work with the `patient_data.csv` file from the TB Portals dataset. The Tb Portals dataset must be obtained through the TB Portals site. Given restrictions on the DUA, the data cannot be made publically available through this Repository. Please Visit the TB Portals Site to get access. 
 
-bash
-Copy code
-tb-project/
-├── data/                     # Directory for raw and processed data
-├── src/                      # Source code for model, preprocessing, and analysis
-│   ├── __init__.py
-│   ├── preprocessing.py      # Preprocessing scripts
-│   ├── analysis.py           # Analysis scripts
-│   ├── models.py             # Model definition and training scripts
-├── notebooks/                # Jupyter notebooks for exploratory analysis
-├── tests/                    # Unit tests for code validation
-├── figures/                  # Directory for storing generated figures and plots
-├── README.md                 # Project documentation
-├── requirements.txt          # Python dependencies
-└── .gitignore                # Files to ignore in version control
-Data
-The project uses the TB Portals dataset, which includes multimodal data from over 14,422 TB patients. The final analysis focuses on 3,313 patients with complete data on survival outcomes, X-ray imaging, clinical co-morbidities, and demographic information.
-
-Dataset Summary:
-Training Set: Contains data from multiple regions, demographic groups, and co-morbidity categories.
-Testing Set: Similar structure as the training set, used for model evaluation.
-Methodology
-Contextualized Modeling:
+## Methodology
+### Contextualized Modeling
 The core of this project is the contextualized machine learning model, which includes:
 
-Context Encoder: A multi-layer perceptron (MLP) that processes patient-specific data to generate context-specific model parameters.
-Logistic Regression: Used for predicting survival/mortality outcomes based on treatments and patient contexts.
-Benchmarking: The model’s performance is compared across different configurations—using only treatments, treatments with contextual data, and a fully contextualized model.
-Key Components:
-Homogeneous Effects: Analysis of direct effects of patient contexts (e.g., anemia, HIV status) on TB outcomes.
-Heterogeneous Effects: Identification of context-treatment interactions, revealing the most impactful factors on treatment efficacy.
-Results
-The contextualized model outperforms traditional statistical models and black-box machine learning models, achieving a predictive accuracy of 92.3%. The model successfully disentangles the effects of patient-specific contexts, providing actionable insights for personalized TB treatment.
+- **Context Encoder**: A Contextualized Neural Network that processes patient-specific data to generate context-specific model parameters.
+- **Logistic Regression**: Used for predicting survival/mortality outcomes based on treatments and patient contexts.
+- **Benchmarking**: The model’s performance is compared across different configurations—using only treatments, treatments with contextual data, and a fully contextualized model.
 
-Figures and Tables:
-Model Accuracy: A detailed comparison of accuracy across different models and datasets.
-Contextual Effects: Visualizations showing the impact of patient contexts on treatment outcomes.
-Requirements
-Python 3.7 or higher
-Required Python packages listed in requirements.txt
-Setup and Installation
-Clone the repository:
+## Requirements
+- Python 3 or higher
+- Required Python packages listed in `requirements.txt`
 
-bash
-Copy code
-git clone https://github.com/username/tb-project.git
-cd tb-project
-Create a virtual environment:
+## Ethical Considerations
+- **Data Use Agreement (DUA)**: The data used in this project is subject to a DUA. Researchers must obtain the necessary permissions to access and use the TB Portals data.
+- **Privacy and Confidentiality**: All patient data must be handled in compliance with applicable privacy laws and regulations.
+- **Responsible Use**: The findings and tools provided by this project should be used to enhance patient care and advance scientific understanding, adhering to ethical guidelines.
 
-bash
-Copy code
-python -m venv env
-source env/bin/activate  # On Windows: .\env\Scripts\activate
-Install dependencies:
+## Citation
+If you use this code or work in your research, please cite:
 
-bash
-Copy code
-pip install -r requirements.txt
-Usage
-Data Preprocessing: Run the preprocessing script to clean and prepare the data:
+```bibtex
+@article{wu2024patient,
+  title={Patient-Specific Models of Treatment Effects Explain Heterogeneity in Tuberculosis},
+  author={Wu, Ethan and Ellington, Caleb and Lengerich, Ben and Xing, Eric P.},
+  journal={ML4H 2024 - Findings Track Collection Machine Learning for Health (ML4H)},
+  year={2024}
+}
 
-bash
-Copy code
-python src/preprocessing.py
-Model Training: Train the contextualized model using:
-
-bash
-Copy code
-python src/models.py
-Analysis: Use the analysis scripts or Jupyter notebooks in the notebooks/ directory to explore the model results and generate figures.
-
-References
-Please refer to the bibliography in the provided LaTeX document for the complete list of references.
-
-Acknowledgments
-This work utilizes data from the TB Portals project, and we acknowledge the contributions of the research team involved in this study.
+## Contact
+- Ethan Wu: etw46@pitt.edu
